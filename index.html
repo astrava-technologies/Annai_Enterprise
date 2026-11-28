@@ -62,11 +62,26 @@ section.s{padding:90px 0}.sh{display:flex;justify-content:space-between;align-it
 .fm{display:grid;gap:12px;border:1px solid var(--line);border-radius:14px;padding:26px}
 .fm input,.fm select{padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mut)}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){nav{display:none}.fields,.ps .w,.ct{grid-template-columns:1fr}.fields .btn{min-height:50px}.cols,.why{grid-template-columns:1fr}.cols{display:block}.col{margin-bottom:24px}.ps .w{gap:20px}.stack{aspect-ratio:1/1}.hero{padding:48px 0 36px}.fs .w{gap:28px}}
+@media(max-width:900px){nav{display:none}.fields,.ps .w,.ct{grid-template-columns:1fr}.fields .btn{min-height:50px}.cols,.why{grid-template-columns:1fr}.ps .w{gap:20px}.hero{padding:48px 0 36px}.fs .w{gap:28px}}
+.cap>div{display:flex;justify-content:space-between;align-items:end;gap:12px;width:100%}.mo{display:none}
+.cue{display:none;align-items:center;gap:8px;margin-top:22px;color:var(--mut);font-size:14px}.cue i{font-style:normal;font-size:18px;color:var(--pri);animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+#pg{position:fixed;left:0;top:calc(68px + env(safe-area-inset-top,0px));height:3px;width:0;background:var(--pri);z-index:41}
+@media(max-width:900px){
+.ex{height:auto;padding:8px 16px 40px}.exs{position:static;height:auto;overflow:visible}
+.frame{position:relative;inset:auto;clip-path:none!important;border-radius:24px;padding:40px 0 270px;overflow:hidden}
+.frame svg{inset:auto 0 0 0;height:250px}
+.ft,.fs{position:relative;top:auto;bottom:auto}.ft{transform:none!important}.fs{opacity:1!important;margin-top:30px}.fs .w{gap:22px 34px}
+.pin{height:auto;padding:56px 0}.ps{position:static;height:auto;display:block;padding:0}
+#its{display:none}.stack{aspect-ratio:auto;max-height:none;overflow:visible;background:none;display:grid;gap:18px}
+.pf{position:relative;inset:auto;clip-path:none!important;display:flex;flex-direction:column;border-radius:20px;overflow:hidden}
+.pf svg{height:auto;aspect-ratio:16/10}.cap{position:static;display:block;padding:16px 20px 20px}.mo{display:block;margin-top:6px;font-size:15px;color:#cfe3dc}
+.cols{display:flex;flex-direction:column;gap:20px}.col{display:contents}.cue{display:flex}}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="#top"><i>A</i>Annai Enterprise</a><nav><a href="#types">Properties</a><a href="#props">Featured</a><a href="#why">Why us</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Enquire now</a></div></header>
+<div id="pg"></div>
 
 <div class="hero" id="top"><div class="w">
   <h1>Find your next home or plot in Thanjavur</h1>
@@ -77,6 +92,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
       <div class="f"><label for="b">Property type</label><select id="b"><option>Any</option><option>Apartment</option><option>Villa</option><option>Plot</option></select></div>
       <div class="f"><label for="c">Budget</label><select id="c"><option>Any</option><option>Under ₹25 L</option><option>₹25 L – ₹60 L</option><option>Above ₹60 L</option></select></div>
       <button class="btn" type="button" onclick="location.hash='props'">Search</button></div></div>
+  <div class="cue"><i>↓</i> Scroll down to see properties and more</div>
 </div></div>
 
 <div class="ex" id="ex"><div class="exs"><div class="frame" id="frame">
@@ -122,13 +138,13 @@ $('#hs').innerHTML=L.map((l,i)=>`<g class="ly"><path style="fill:${l[0]};stroke-
 const T3=[['Apartments','From ₹48 L','City homes close to schools, hospitals and transport.',`<path d="${bld(7,40,1160,640,220,470,70,130)}" style="fill:#0b4a3a"/><circle cx="960" cy="140" r="46"/>`],
 ['Villas','From ₹1.2 Cr','Independent homes with space for family and garden.',`<path d="M0 640H1200"/><path d="${house(110,640,2.4)}"/><path d="${house(470,640,2.9)}"/><path d="${house(880,640,2.2)}"/><circle cx="420" cy="590" r="40"/><circle cx="800" cy="580" r="48"/>`],
 ['Plots','From ₹18 L','Approved residential layouts with roads and water ready.',`<path d="${[...Array(24)].map((_,i)=>{const c=i%6,r=Math.floor(i/6);return `M${140+c*155} ${110+r*140}h135v120h-135Z`}).join('')}"/><path style="fill:#fff;fill-opacity:.2" d="${[1,4,6,8,13,15,18,22].map(i=>{const c=i%6,r=Math.floor(i/6);return `M${140+c*155} ${110+r*140}h135v120h-135Z`}).join('')}"/>`]];
-$('#stack').innerHTML=T3.map(t=>`<div class="pf"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${t[3]}</svg><div class="cap"><b>${t[0]}</b><span>${t[1]}</span></div></div>`).join('');
+$('#stack').innerHTML=T3.map(t=>`<div class="pf"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${t[3]}</svg><div class="cap"><div><b>${t[0]}</b><span>${t[1]}</span></div><span class="mo">${t[2]}</span></div></div>`).join('');
 $('#its').innerHTML=T3.map(t=>`<div class="it"><h3>${t[0]}</h3><p>${t[2]}</p></div>`).join('');
 /* cards */
 const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg>';
 const d=[['Kaveri Heights','3 BHK Apartment','Medical College Road, Thanjavur','₹ 62 L','1,420 sq ft','3 Beds','Ready'],['Delta Gardens','Residential Plot','Vallam, Thanjavur','₹ 18 L','1,200 sq ft','East facing','DTCP'],['Thanjai Villas','4 BHK Villa','Srinivasapuram, Thanjavur','₹ 1.2 Cr','2,650 sq ft','4 Beds','New'],['Rajarajan Business Hub','Commercial Shop','Gandhiji Road, Thanjavur','₹ 85 L','900 sq ft','Ground floor','Ready'],['Palm Grove Estate','Residential Plot','Orathanadu, Thanjavur','₹ 24 L','2,400 sq ft','West facing','DTCP'],['Skyline Residency','2 BHK Apartment','Karanthai, Thanjavur','₹ 48 L','1,050 sq ft','2 Beds','New']];
 const cols=document.querySelectorAll('.col');
-d.forEach((p,i)=>cols[i%3].insertAdjacentHTML('beforeend',`<a class="card" href="#contact"><div class="ph">${ic}<span class="badge">${p[6]}</span></div><div class="in"><div class="pr">${p[3]}</div><h3>${p[0]}</h3><div class="loc">${p[1]} · ${p[2]}</div><div class="sp"><span><b>${p[4]}</b></span><span>${p[5]}</span></div></div></a>`));
+d.forEach((p,i)=>cols[i%3].insertAdjacentHTML('beforeend',`<a class="card" style="order:${i}" href="#contact"><div class="ph">${ic}<span class="badge">${p[6]}</span></div><div class="in"><div class="pr">${p[3]}</div><h3>${p[0]}</h3><div class="loc">${p[1]} · ${p[2]}</div><div class="sp"><span><b>${p[4]}</b></span><span>${p[5]}</span></div></div></a>`));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.card,.why div').forEach((e,i)=>{e.style.transitionDelay=(i%3)*90+'ms';io.observe(e)});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
@@ -136,12 +152,12 @@ $('#go').onclick=()=>{$('#fm').innerHTML='<h3>Thank you</h3><p style="color:var(
 /* smooth scroll-linked engine */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,lys=[...document.querySelectorAll('.ly')],pfs=[...document.querySelectorAll('.pf')],its=[...document.querySelectorAll('.it')],nums=[...document.querySelectorAll('[data-n]')];
 const G={e:0,p:0,c:0},C={e:0,p:0,c:0};let raf=0;
-function calc(){const vh=innerHeight;let r=$('#ex').getBoundingClientRect();G.e=cl(-r.top/(r.height-vh));
+function calc(){const vh=innerHeight;$('#pg').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-vh)*100)+'%';let r=$('#ex').getBoundingClientRect();G.e=innerWidth<=900?1:cl(-r.top/(r.height-vh));
 r=$('#types').getBoundingClientRect();G.p=cl(-r.top/(r.height-vh));
 r=$('#cols').getBoundingClientRect();G.c=innerWidth>900?cl((r.top+r.height/2-vh/2)*.08,-60,60):0}
-function render(){const e=C.e,k=cl(e*1.15);
+function render(){const e=C.e,k=cl(e*1.15),M=innerWidth<=900;
 $('#frame').style.clipPath=`inset(${(1-k)*84}px ${(1-k)*5}vw ${(1-k)*40}px ${(1-k)*5}vw round ${(1-k)*32}px)`;
-lys.forEach((l,i)=>l.style.transform=`translate3d(0,${-e*[30,80,150][i]}px,0)`);
+lys.forEach((l,i)=>l.style.transform=M?'none':`translate3d(0,${-e*[30,80,150][i]}px,0)`);
 $('#ft').style.transform=`translateY(${-e*50}px)`;$('#fs').style.opacity=cl((e-.5)/.3);
 nums.forEach(n=>n.textContent=Math.round(+n.dataset.n*cl((e-.5)/.4))+n.dataset.s);
 const p=C.p*(pfs.length-1);pfs.forEach((f,i)=>{if(i)f.style.clipPath=`inset(${(1-cl(p-(i-1)))*100}% 0 0 0)`});

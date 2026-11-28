@@ -1,4 +1,4 @@
-# Annai Enterprise – Real Estate Website
+# Annai Real Estate Agency – Real Estate Website
 
 Static website (HTML, CSS and JavaScript in one file). No build step and no backend.
 

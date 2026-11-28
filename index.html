@@ -77,6 +77,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
 .pf svg{height:auto;aspect-ratio:16/10}.cap{position:static;display:block;padding:16px 20px 20px}.mo{display:block;margin-top:6px;font-size:15px;color:#cfe3dc}
 .cols{display:flex;flex-direction:column;gap:20px}.col{display:contents}.cue{display:flex}}
 @media(prefers-reduced-motion:reduce){.cue i{animation:none}}
+.sw{display:none}
+@media(max-width:900px){
+.cols{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;gap:14px;margin:0 -24px;padding:4px 24px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cols::-webkit-scrollbar{display:none}
+.cols .card{flex:0 0 80%;scroll-snap-align:start;opacity:1;transform:none}
+.cols .ph{aspect-ratio:16/10}
+.sw{display:block;margin-top:6px;font-size:14px;color:var(--mut);text-align:center}}
 </style>
 </head>
 <body>
@@ -109,6 +116,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
 <section class="s" id="props"><div class="w">
   <div class="sh"><div><h2>Featured properties</h2><p>Sample listings for this design preview.</p></div><a class="btn o" href="#contact">View all</a></div>
   <div class="cols" id="cols"><div class="col"></div><div class="col" id="mid"></div><div class="col"></div></div>
+  <div class="sw">Swipe to see all 6 properties →</div>
 </div></section>
 
 <section class="s" id="why" style="background:var(--alt);border-block:1px solid var(--line)"><div class="w">
